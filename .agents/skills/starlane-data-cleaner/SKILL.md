@@ -92,6 +92,8 @@ The ordinary loop revises the plan, not the engine code.
 
 The first supported env is Python.
 
+The repository-local skill root is `.agents/skills/starlane-data-cleaner/`.
+
 Use the skill-local Python project as the runtime contract:
 
 ```text

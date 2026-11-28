@@ -8,7 +8,7 @@ From research ideas to executable analysis plans.
 
 [![license](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-green)](LICENSE.md)
 [![install](https://img.shields.io/badge/install-Codex%20%7C%20Claude%20Code%20%7C%20Cursor-black)](#quick-start)
-[![skills](https://img.shields.io/badge/skills-2-blue)](skills/starlane-regression/SKILL.md)
+[![skills](https://img.shields.io/badge/skills-2-blue)](.agents/skills/starlane-regression/SKILL.md)
 [![language](https://img.shields.io/badge/language-English%20%7C%20中文-blue)](README.md)
 
 [Quick Start](#quick-start) · [Architecture](docs/ARCHITECTURE_EN.md) · [中文](README.md)
@@ -23,12 +23,12 @@ Starlane helps with the coding and workflow burden behind empirical analysis: mo
 
 ## Skill Index
 
-The following skills under `skills/` can be invoked:
+The following skills under `.agents/skills/` can be invoked:
 
 | Skill | Status | Purpose | Trigger | Details |
 | --- | --- | --- | --- | --- |
-| [`starlane-regression`](skills/starlane-regression/SKILL.md) | Stable | Regression workflow for empirical research in economics and management: data profiling, guided analysis planning, candidate-combination enumeration and scoring, final regression output with reproducible source code, Python / Stata execution envs | `/starlane-regression`, or describe needs such as "regression analysis", "baseline regression", or "robustness checks" | [Chinese design note](skills/starlane-regression/README.md) |
-| [`starlane-data-cleaner`](skills/starlane-data-cleaner/SKILL.md) | Stable | Data cleaning and merge workflow for economics and management research: data profiling, parameterized cleaning plans, stable Python execution, key/merge/missingness/row-flow diagnostics, and cleaning reports | `/starlane-data-cleaner`, or describe needs such as "clean data", "merge data", or "construct analysis dataset" | [Chinese design note](skills/starlane-data-cleaner/README.md) |
+| [`starlane-regression`](.agents/skills/starlane-regression/SKILL.md) | Stable | Regression workflow for empirical research in economics and management: data profiling, guided analysis planning, candidate-combination enumeration and scoring, final regression output with reproducible source code, Python / Stata execution envs | `/starlane-regression`, or describe needs such as "regression analysis", "baseline regression", or "robustness checks" | [Chinese design note](.agents/skills/starlane-regression/README.md) |
+| [`starlane-data-cleaner`](.agents/skills/starlane-data-cleaner/SKILL.md) | Stable | Data cleaning and merge workflow for economics and management research: data profiling, parameterized cleaning plans, stable Python execution, key/merge/missingness/row-flow diagnostics, and cleaning reports | `/starlane-data-cleaner`, or describe needs such as "clean data", "merge data", or "construct analysis dataset" | [Chinese design note](.agents/skills/starlane-data-cleaner/README.md) |
 
 ## Quick Start
 
@@ -57,14 +57,14 @@ This skill first confirms the target observation unit, keys, required variables,
 To see what the repository produces without bringing your own data, run the built-in demo:
 
 ```bash
-uv sync --project skills/starlane-regression
-uv run --project skills/starlane-regression python quick-start/run_demo.py --env python
+uv sync --project .agents/skills/starlane-regression
+uv run --project .agents/skills/starlane-regression python quick-start/run_demo.py --env python
 ```
 
 You can also run the Stata env:
 
 ```bash
-uv run --project skills/starlane-regression python quick-start/run_demo.py --env stata
+uv run --project .agents/skills/starlane-regression python quick-start/run_demo.py --env stata
 ```
 
 After a run completes, user-facing results are written to `output/starlane-regression/<env>/`.
@@ -74,16 +74,16 @@ After a run completes, user-facing results are written to `output/starlane-regre
 ```bash
 git clone https://github.com/Manytw2/starlane-skills.git
 cd starlane-skills
-uv sync --project skills/starlane-regression
-uv sync --project skills/starlane-data-cleaner
+uv sync --project .agents/skills/starlane-regression
+uv sync --project .agents/skills/starlane-data-cleaner
 ```
 
-Each skill declares its runtime environment inside its own directory. Run Python scripts through `uv run --project skills/<skill-name> python ...` instead of relying on the current workspace Python environment.
+Each skill declares its runtime environment inside its own directory. Run Python scripts through `uv run --project .agents/skills/<skill-name> python ...` instead of relying on the current workspace Python environment.
 
 ## Project Layout
 
 ```text
-skills/
+.agents/skills/
 ├── starlane-regression/
 │   ├── SKILL.md
 │   ├── references/

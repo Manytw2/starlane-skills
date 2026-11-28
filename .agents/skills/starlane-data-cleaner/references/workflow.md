@@ -15,9 +15,9 @@ is a stable interpreter for supported operations.
 ## Stage Commands
 
 ```text
-uv run --project skills/starlane-data-cleaner python scripts/workflow/run_stage.py profile --inputs-json <inputs-json>
-uv run --project skills/starlane-data-cleaner python scripts/workflow/run_stage.py run --plan <cleaning-plan-json>
-uv run --project skills/starlane-data-cleaner python scripts/workflow/run_stage.py validate --plan <cleaning-plan-json> --data <output-data>
+uv run --project .agents/skills/starlane-data-cleaner python .agents/skills/starlane-data-cleaner/scripts/workflow/run_stage.py profile --inputs-json <inputs-json>
+uv run --project .agents/skills/starlane-data-cleaner python .agents/skills/starlane-data-cleaner/scripts/workflow/run_stage.py run --plan <cleaning-plan-json>
+uv run --project .agents/skills/starlane-data-cleaner python .agents/skills/starlane-data-cleaner/scripts/workflow/run_stage.py validate --plan <cleaning-plan-json> --data <output-data>
 ```
 
 ## Stage Responsibilities

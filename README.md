@@ -8,7 +8,7 @@
 
 [![license](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-green)](LICENSE.md)
 [![install](https://img.shields.io/badge/install-Codex%20%7C%20Claude%20Code%20%7C%20Cursor-black)](#快速开始)
-[![skills](https://img.shields.io/badge/skills-2-blue)](skills/starlane-regression/SKILL.md)
+[![skills](https://img.shields.io/badge/skills-2-blue)](.agents/skills/starlane-regression/SKILL.md)
 [![language](https://img.shields.io/badge/language-中文%20%7C%20English-blue)](README_EN.md)
 
 [立即安装](#快速开始) · [架构说明](docs/ARCHITECTURE.md) · [English](README_EN.md)
@@ -21,12 +21,12 @@ Starlane Skills 关注的是把实证分析里的代码、模型枚举、结果�
 
 ## 技能索引
 
-当前 `skills/` 下包含以下可触发技能：
+当前 `.agents/skills/` 下包含以下可触发技能：
 
 | 技能 | 状态 | 用途 | 触发方式 | 详情 |
 | --- | --- | --- | --- | --- |
-| [`starlane-regression`](skills/starlane-regression/SKILL.md) | Stable | 经管类实证回归工作流：数据画像、引导式研究计划、候选设定枚举与评分汇总、最终回归输出和可复现源码，支持 Python / Stata 双执行环境 | `/starlane-regression`，或描述"回归分析""基准回归""稳健性检验"等需求 | [详情](skills/starlane-regression/README.md) |
-| [`starlane-data-cleaner`](skills/starlane-data-cleaner/SKILL.md) | Stable | 经管类数据清洗和合并工作流：数据画像、参数化清洗计划、稳定 Python 执行器、key/merge/缺失/样本流失诊断和清洗报告 | `/starlane-data-cleaner`，或描述"洗数据""合并数据""构造分析数据集"等需求 | [详情](skills/starlane-data-cleaner/README.md) |
+| [`starlane-regression`](.agents/skills/starlane-regression/SKILL.md) | Stable | 经管类实证回归工作流：数据画像、引导式研究计划、候选设定枚举与评分汇总、最终回归输出和可复现源码，支持 Python / Stata 双执行环境 | `/starlane-regression`，或描述"回归分析""基准回归""稳健性检验"等需求 | [详情](.agents/skills/starlane-regression/README.md) |
+| [`starlane-data-cleaner`](.agents/skills/starlane-data-cleaner/SKILL.md) | Stable | 经管类数据清洗和合并工作流：数据画像、参数化清洗计划、稳定 Python 执行器、key/merge/缺失/样本流失诊断和清洗报告 | `/starlane-data-cleaner`，或描述"洗数据""合并数据""构造分析数据集"等需求 | [详情](.agents/skills/starlane-data-cleaner/README.md) |
 
 ## 快速开始
 
@@ -55,14 +55,14 @@ npx skills@latest add Manytw2/starlane-skills
 如果你只是想先看这个仓库会跑出什么，可以使用内置 demo：
 
 ```bash
-uv sync --project skills/starlane-regression
-uv run --project skills/starlane-regression python quick-start/run_demo.py --env python
+uv sync --project .agents/skills/starlane-regression
+uv run --project .agents/skills/starlane-regression python quick-start/run_demo.py --env python
 ```
 
 也可以选择 Stata env：
 
 ```bash
-uv run --project skills/starlane-regression python quick-start/run_demo.py --env stata
+uv run --project .agents/skills/starlane-regression python quick-start/run_demo.py --env stata
 ```
 
 运行完成后，用户可见结果会写入 `output/starlane-regression/<env>/`。
@@ -72,16 +72,16 @@ uv run --project skills/starlane-regression python quick-start/run_demo.py --env
 ```bash
 git clone https://github.com/Manytw2/starlane-skills.git
 cd starlane-skills
-uv sync --project skills/starlane-regression
-uv sync --project skills/starlane-data-cleaner
+uv sync --project .agents/skills/starlane-regression
+uv sync --project .agents/skills/starlane-data-cleaner
 ```
 
-每个 skill 的运行环境声明在各自目录内。Python 脚本请通过 `uv run --project skills/<skill-name> python ...` 执行，不要依赖当前业务项目的 Python 环境。
+每个 skill 的运行环境声明在各自目录内。Python 脚本请通过 `uv run --project .agents/skills/<skill-name> python ...` 执行，不要依赖当前业务项目的 Python 环境。
 
 ## 项目结构
 
 ```text
-skills/
+.agents/skills/
 ├── starlane-regression/
 │   ├── SKILL.md
 │   ├── references/

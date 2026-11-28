@@ -9,8 +9,8 @@ Starlane Skills 不是一组零散脚本，而是一组由 Agent 引导的经管
 当前正式入口有两个：
 
 ```text
-skills/starlane-regression/SKILL.md
-skills/starlane-data-cleaner/SKILL.md
+.agents/skills/starlane-regression/SKILL.md
+.agents/skills/starlane-data-cleaner/SKILL.md
 ```
 
 用户可以从数据文件、部分变量映射或研究想法开始。Agent 先把研究设定组织成同一个 `analysis_plan`，再把它编译成执行层需要的回归参数，最后交给 Python 或 Stata 环境完成 summary 和 final 阶段。
@@ -119,7 +119,7 @@ execution
 完整 schema 见：
 
 ```text
-skills/starlane-regression/references/analysis-plan-schema.md
+.agents/skills/starlane-regression/references/analysis-plan-schema.md
 ```
 
 ### regression args
@@ -129,7 +129,7 @@ regression args 是脚本执行层的参数合同，由 `analysis_plan` 编译�
 编译入口：
 
 ```text
-uv run --project skills/starlane-regression python skills/starlane-regression/scripts/workflow/run_stage.py compile ...
+uv run --project .agents/skills/starlane-regression python .agents/skills/starlane-regression/scripts/workflow/run_stage.py compile ...
 ```
 
 ### `cleaning_plan`
@@ -139,13 +139,13 @@ uv run --project skills/starlane-regression python skills/starlane-regression/sc
 普通循环只修改 `cleaning_plan`：
 
 ```text
-skills/starlane-data-cleaner/references/cleaning-plan-schema.md
+.agents/skills/starlane-data-cleaner/references/cleaning-plan-schema.md
 ```
 
 运行入口：
 
 ```text
-uv run --project skills/starlane-data-cleaner python skills/starlane-data-cleaner/scripts/workflow/run_stage.py run --plan ...
+uv run --project .agents/skills/starlane-data-cleaner python .agents/skills/starlane-data-cleaner/scripts/workflow/run_stage.py run --plan ...
 ```
 
 ### 候选设定选择
@@ -211,7 +211,7 @@ summary 阶段由 `scripts/workflow/summary_parallel.py` 统一编排：按机�
 ## 目录结构
 
 ```text
-skills/starlane-regression/
+.agents/skills/starlane-regression/
   SKILL.md
   references/
     workflow.md
@@ -242,7 +242,7 @@ skills/starlane-regression/
       python/
       stata/
 
-skills/starlane-data-cleaner/
+.agents/skills/starlane-data-cleaner/
   SKILL.md
   references/
     workflow.md

@@ -15,7 +15,7 @@ from typing import Any
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_ROOT = SCRIPT_DIR.parents[1]
-REPO_ROOT = SKILL_ROOT.parents[1]
+REPO_ROOT = SKILL_ROOT.parents[2]
 if str(SKILL_ROOT) not in sys.path:
     sys.path.insert(0, str(SKILL_ROOT))
 

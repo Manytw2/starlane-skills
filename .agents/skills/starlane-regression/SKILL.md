@@ -129,6 +129,8 @@ If the selected env cannot execute locally, still generate the source artifact w
 
 Implementation files live under `scripts/workflow/` and `scripts/envs/`.
 
+The repository-local skill root is `.agents/skills/starlane-regression/`.
+
 Use the skill-local Python project as the runtime contract:
 
 ```text

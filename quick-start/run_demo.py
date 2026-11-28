@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 QUICK_START = Path(__file__).resolve().parent
-SKILL_ROOT = ROOT / "skills" / "starlane-regression"
+SKILL_ROOT = ROOT / ".agents" / "skills" / "starlane-regression"
 RUN_STAGE = SKILL_ROOT / "scripts" / "workflow" / "run_stage.py"
 DEMO_DTA = QUICK_START / "demo.dta"
 PUBLIC_OUTPUT = ROOT / "output" / "starlane-regression"

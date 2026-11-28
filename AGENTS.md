@@ -2,7 +2,7 @@
 
 本文件写给在这个仓库里做开发和维护的 coding agent，只约束"怎么改这个仓库"，不介绍项目本身：
 
-- 运行 `starlane-regression` 技能：读 `skills/starlane-regression/SKILL.md`（运行侧事实的唯一出处）。
+- 运行 `starlane-regression` 技能：读 `.agents/skills/starlane-regression/SKILL.md`（运行侧事实的唯一出处）。
 - 项目架构与设计取舍：读 `docs/ARCHITECTURE.md`。本文件不复述架构。
 - 命名规范（文件名、变量、缩写词表）：读 `docs/CONVENTIONS.md`（命名事实的唯一出处）。本文件不复述命名细则。
 
@@ -11,8 +11,8 @@
 改动后先同步依赖，再用 demo 做整链验收：
 
 ```bash
-uv sync --project skills/starlane-regression
-uv run --project skills/starlane-regression python quick-start/run_demo.py --env python
+uv sync --project .agents/skills/starlane-regression
+uv run --project .agents/skills/starlane-regression python quick-start/run_demo.py --env python
 ```
 
 - Python env 必跑，约 20~90 秒（summary 阶段按核数并行，多核机器更快）；summary 阶段内置 ModelPlan 漂移校验，日志出现 `STARLANE_PLAN_VERIFIED` 才算通过。
@@ -38,7 +38,7 @@ uv run --project skills/starlane-regression python quick-start/run_demo.py --env
 - 契约面：`analysis_plan` schema、regression args 字段、`combination_summary.csv` 列结构、输出目录布局、`STARLANE_*` 环境变量。
 - 支持范围：新增或移除模型模块、方法。
 - 用户可见承诺：README 的能力清单、边界声明、许可。
-- 新增运行依赖或修改 `skills/starlane-regression/pyproject.toml`。
+- 新增运行依赖或修改 `.agents/skills/starlane-regression/pyproject.toml`。
 
 其余改动（bug 修复、不改契约的重构、文档纠错）可直接动手。
 

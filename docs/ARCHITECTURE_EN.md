@@ -9,8 +9,8 @@ Starlane Skills is not a collection of standalone scripts. It is a set of Agent-
 The current production entrypoints are:
 
 ```text
-skills/starlane-regression/SKILL.md
-skills/starlane-data-cleaner/SKILL.md
+.agents/skills/starlane-regression/SKILL.md
+.agents/skills/starlane-data-cleaner/SKILL.md
 ```
 
 A user can start from a data file, partial variable mappings, or a research idea. The Agent first turns the research setup into one `analysis_plan`, then compiles that plan into executable regression arguments, and finally runs the summary and final stages through a selected Python or Stata environment.
@@ -119,7 +119,7 @@ execution
 See the full schema:
 
 ```text
-skills/starlane-regression/references/analysis-plan-schema.md
+.agents/skills/starlane-regression/references/analysis-plan-schema.md
 ```
 
 ### Regression Args
@@ -129,7 +129,7 @@ Regression args are the execution-layer parameter contract compiled from `analys
 Compiler entrypoint:
 
 ```text
-uv run --project skills/starlane-regression python skills/starlane-regression/scripts/workflow/run_stage.py compile ...
+uv run --project .agents/skills/starlane-regression python .agents/skills/starlane-regression/scripts/workflow/run_stage.py compile ...
 ```
 
 ### `cleaning_plan`
@@ -139,13 +139,13 @@ uv run --project skills/starlane-regression python skills/starlane-regression/sc
 The ordinary loop revises only `cleaning_plan`:
 
 ```text
-skills/starlane-data-cleaner/references/cleaning-plan-schema.md
+.agents/skills/starlane-data-cleaner/references/cleaning-plan-schema.md
 ```
 
 Runner entrypoint:
 
 ```text
-uv run --project skills/starlane-data-cleaner python skills/starlane-data-cleaner/scripts/workflow/run_stage.py run --plan ...
+uv run --project .agents/skills/starlane-data-cleaner python .agents/skills/starlane-data-cleaner/scripts/workflow/run_stage.py run --plan ...
 ```
 
 ### Candidate Setting Selection
@@ -211,7 +211,7 @@ Successful runs do not retain low-value intermediates such as `.score_*.dta`. Fa
 ## Directory Structure
 
 ```text
-skills/starlane-regression/
+.agents/skills/starlane-regression/
   SKILL.md
   references/
     workflow.md
@@ -242,7 +242,7 @@ skills/starlane-regression/
       python/
       stata/
 
-skills/starlane-data-cleaner/
+.agents/skills/starlane-data-cleaner/
   SKILL.md
   references/
     workflow.md

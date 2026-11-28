@@ -19,6 +19,7 @@
 | Shell 脚本 | kebab-case，动词在前 | `clean-runtime.sh` |
 | 产物文件 | 跨 env 同名同风格 | `final_result.docx`、`generated_regression.py` / `.do` |
 
+- 仓库内正式 skill 统一放在 `.agents/skills/<skill-name>/`，以 `SKILL.md` 为入口。
 - `envs/python/` 与 `envs/stata/` 的文件集应左右对称（同职责同名，仅扩展名不同）；无法对称时在 `docs/ARCHITECTURE.md` 说明。
 - 定性以主要消费方式为准：主要被 import 的是库模块，附带 `main()` 调试入口不改变定性；祈使式"动词_对象"专属于可执行入口脚本，二者不混用。
 - 库模块职责本身是动作时，用动作名词短语而非祈使式动词：`plan_drift_check.py` 而非 `verify_plan_drift.py`（参照 Django `validators.py`、pip `self_outdated_check.py` 的惯例）。

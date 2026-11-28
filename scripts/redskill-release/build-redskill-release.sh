@@ -54,7 +54,7 @@ if [ ! -f "$REDSKILL_ENTRY" ]; then
 fi
 
 for skill_name in $SKILL_NAMES; do
-  skill_dir="$ROOT/skills/$skill_name"
+  skill_dir="$ROOT/.agents/skills/$skill_name"
   if [ ! -f "$skill_dir/SKILL.md" ]; then
     echo "Missing skill entry: ${skill_dir#$ROOT/}/SKILL.md" >&2
     exit 1
@@ -81,7 +81,7 @@ mkdir -p "$package_dir/skills"
 cp "$REDSKILL_ENTRY" "$package_dir/SKILL.md"
 cp "$REDSKILL_README" "$package_dir/README.md"
 for skill_name in $SKILL_NAMES; do
-  skill_dir="$ROOT/skills/$skill_name"
+  skill_dir="$ROOT/.agents/skills/$skill_name"
   package_skill_dir="$package_dir/skills/$skill_name"
   mkdir -p "$package_skill_dir"
   cp "$skill_dir/SKILL.md" "$package_skill_dir/"
